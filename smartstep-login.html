@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Login | Smart Step Inc.</title>
+    <meta name="description" content="Secure login portal for Smart Step Inc. partners. Access your dashboard to manage property donations and housing partnership programs.">
+    <link rel="canonical" href="https://smartstepinc.org/smartstep-login.html">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Partner Login | Smart Step Inc.">
+    <meta property="og:description" content="Secure login portal for Smart Step Inc. partners. Access your dashboard to manage property donations and housing partnership programs.">
+    <meta property="og:url" content="https://smartstepinc.org/smartstep-login.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart Step Inc.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Partner Login | Smart Step Inc.">
+    <meta name="twitter:description" content="Secure login portal for Smart Step Inc. partners. Access your dashboard to manage property donations and housing partnership programs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --charcoal: #1a1a1a; --charcoal-light: #2d2d2d; --slate: #4a4a4a; --gray: #6b6b6b; --gray-light: #9a9a9a; --silver: #e5e5e5; --off-white: #f8f8f8; --white: #ffffff; --accent: #c9a227; --forest: #2d4a3e; --forest-light: #3d6352; --success: #2d8a5f; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%); min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 500; }
+        .login-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .login-card { background: var(--white); border-radius: 20px; padding: 3rem; width: 100%; max-width: 420px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-logo { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 1.5rem; text-decoration: none; }
+        .login-logo span { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--charcoal); }
+        .login-header h1 { font-size: 1.75rem; color: var(--charcoal); margin-bottom: 0.5rem; }
+        .login-header p { color: var(--gray); font-size: 0.95rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+        .form-group input { width: 100%; padding: 0.9rem 1rem; border: 2px solid var(--silver); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: all 0.3s; }
+        .form-group input:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 4px rgba(45, 74, 62, 0.1); }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem; }
+        .remember-me { display: flex; align-items: center; gap: 0.5rem; color: var(--gray); }
+        .remember-me input { width: 16px; height: 16px; }
+        .forgot-link { color: var(--forest); text-decoration: none; font-weight: 500; }
+        .forgot-link:hover { text-decoration: underline; }
+        .btn-login { width: 100%; padding: 1rem; background: var(--forest); color: var(--white); border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn-login:hover { background: var(--forest-light); }
+        .login-footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--silver); }
+        .login-footer p { color: var(--gray); font-size: 0.9rem; }
+        .login-footer a { color: var(--forest); font-weight: 600; text-decoration: none; }
+        .back-home { position: absolute; top: 2rem; left: 2rem; color: var(--gray-light); text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+        .back-home:hover { color: var(--white); }
+        .back-home svg { width: 20px; height: 20px; stroke: currentColor; }
+        .powered-by { text-align: center; padding: 1.5rem; color: var(--gray-light); font-size: 0.8rem; }
+        .powered-by a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Home
+    </a>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <a href="index.html" class="login-logo">
+                    <svg viewBox="0 0 40 44" width="44" height="48" style="color:#1a1a1a;"><path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.12"/><path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 17v10M15 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Smart Step</span>
+                </a>
+                <h1>Partner Portal</h1>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="smartstep-contact.html" class="forgot-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+            <div class="login-footer">
+                <p>Not a partner yet? <a href="index.html">Get started today</a></p>
+                <p style="margin-top:0.5rem;"><a href="property-donations.html" style="color:#7d9d8c;font-size:0.85rem;">View Our Programs</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="powered-by">Powered by <a href="index.html">Smart Step Inc.</a></div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'smartstep-dashboard.html';
+        });
+    </script>
+</body>
+</html>

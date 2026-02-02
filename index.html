@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Property for Affordable Housing | Smart Step Inc. 501(c)(3)</title>
+    <meta name="description" content="Smart Step Inc. is a 501(c)(3) nonprofit preserving affordable housing through property donations, tax benefit programs, and community partnerships in Georgia.">
+    <link rel="canonical" href="https://smartstepinc.org/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Donate Property for Affordable Housing | Smart Step Inc. 501(c)(3)">
+    <meta property="og:description" content="Smart Step Inc. is a 501(c)(3) nonprofit preserving affordable housing through property donations, tax benefit programs, and community partnerships in Georgia.">
+    <meta property="og:url" content="https://smartstepinc.org/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart Step Inc.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Donate Property for Affordable Housing | Smart Step Inc. 501(c)(3)">
+    <meta name="twitter:description" content="Smart Step Inc. is a 501(c)(3) nonprofit preserving affordable housing through property donations, tax benefit programs, and community partnerships in Georgia.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NonprofitOrganization",
+      "name": "Smart Step Inc.",
+      "url": "https://smartstepinc.org",
+      "description": "A 501(c)(3) nonprofit preserving affordable housing through property donations and community partnerships.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3255 Lawrenceville Suwanee Rd, Suite P, PMB 1074",
+        "addressLocality": "Suwanee",
+        "addressRegion": "GA",
+        "postalCode": "30024-6599",
+        "addressCountry": "US"
+      },
+      "telephone": "+1-678-300-5766",
+      "email": "support@smartstepinc.org",
+      "nonprofitStatus": "501c3"
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2d2d2d;
+            --slate: #4a4a4a;
+            --gray: #6b6b6b;
+            --gray-light: #9a9a9a;
+            --silver: #e5e5e5;
+            --off-white: #f8f8f8;
+            --white: #ffffff;
+            --accent: #c9a227;
+            --accent-light: #dbb84a;
+            --forest: #2d4a3e;
+            --forest-light: #3d6352;
+            --sage: #7d9d8c;
+            --success: #2d8a5f;
+            --success-light: #e8f5ef;
+            --danger: #dc3545;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--charcoal); line-height: 1.6; }
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.2; }
+
+        /* Urgency Bar */
+        .urgency-bar {
+            background: linear-gradient(90deg, var(--danger) 0%, #c82333 100%);
+            color: white;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .urgency-bar span { color: var(--accent-light); }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--silver);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .logo-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--charcoal); }
+        .logo-tagline { font-size: 0.65rem; color: var(--gray); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--slate); font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--charcoal); }
+        .nav-cta { display: flex; gap: 1rem; align-items: center; }
+        .nav-phone { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--charcoal); text-decoration: none; padding: 0.5rem 1rem; background: var(--success-light); border-radius: 50px; font-size: 0.9rem; }
+        .nav-phone svg { width: 18px; height: 18px; stroke: var(--success); }
+        .btn { padding: 0.8rem 1.6rem; border-radius: 4px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-primary { background: var(--charcoal); color: var(--white); }
+        .btn-primary:hover { background: var(--charcoal-light); }
+        .btn-secondary { background: transparent; color: var(--charcoal); border: 1.5px solid var(--charcoal); }
+        .btn-secondary:hover { background: var(--charcoal); color: var(--white); }
+        .btn-cta { background: linear-gradient(135deg, var(--success) 0%, #238b52 100%); color: white; font-size: 1rem; padding: 1rem 1.5rem; box-shadow: 0 6px 20px rgba(45, 138, 95, 0.4); width: 100%; justify-content: center; }
+        .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(45, 138, 95, 0.5); }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            min-height: 80vh;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 60%, var(--slate) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+            opacity: 0.08;
+            top: -300px;
+            right: -200px;
+        }
+        .hero-content {
+            padding: 4rem 4% 4rem 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        .lead-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid rgba(201, 162, 39, 0.4);
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+        .hero h1 {
+            font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+            color: var(--white);
+            margin-bottom: 1.25rem;
+            line-height: 1.15;
+        }
+        .hero h1 .highlight { color: var(--accent); }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+        .value-props { list-style: none; margin-bottom: 2rem; }
+        .value-props li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            color: var(--white);
+            font-size: 1rem;
+        }
+        .value-props li svg { width: 22px; height: 22px; stroke: var(--accent); flex-shrink: 0; margin-top: 2px; }
+        .social-proof {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .avatars { display: flex; }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--charcoal);
+            margin-left: -12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .avatar:first-child { margin-left: 0; }
+        .avatar:nth-child(1) { background: var(--forest); }
+        .avatar:nth-child(2) { background: var(--accent); color: var(--charcoal); }
+        .avatar:nth-child(3) { background: var(--slate); }
+        .avatar:nth-child(4) { background: var(--forest-light); }
+        .social-proof-text { font-size: 0.9rem; color: var(--gray-light); }
+        .social-proof-text strong { color: var(--white); }
+
+        /* Form */
+        .hero-form-wrapper {
+            padding: 3rem 6% 3rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        .lead-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .lead-form::before {
+            content: 'FREE INSTANT ACCESS';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .form-header { text-align: center; margin-bottom: 1.75rem; }
+        .form-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .form-icon svg { width: 32px; height: 32px; stroke: var(--white); }
+        .form-header h3 { font-size: 1.4rem; color: var(--charcoal); margin-bottom: 0.5rem; }
+        .form-header p { font-size: 0.9rem; color: var(--gray); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--silver);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--off-white);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.15);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .form-security {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        .form-security svg { width: 14px; height: 14px; stroke: var(--success); }
+        .form-bonus {
+            background: var(--success-light);
+            border: 1px solid rgba(45, 138, 95, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1.25rem;
+            text-align: center;
+        }
+        .form-bonus p { font-size: 0.8rem; color: var(--success); font-weight: 600; }
+        .form-bonus span { display: block; font-size: 0.75rem; color: var(--gray); font-weight: 400; margin-top: 0.25rem; }
+
+        /* Benefits Section */
+        .benefits-section { padding: 80px 4%; background: var(--white); }
+        .benefits-container { max-width: 1100px; margin: 0 auto; }
+        .benefits-header { text-align: center; margin-bottom: 3rem; }
+        .benefits-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 0.75rem; }
+        .benefits-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); color: var(--charcoal); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .benefit-card {
+            background: var(--off-white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .benefit-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .benefit-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--slate) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+        .benefit-icon svg { width: 36px; height: 36px; stroke: var(--accent); }
+        .benefit-card h4 { font-size: 1.15rem; color: var(--charcoal); margin-bottom: 0.75rem; }
+        .benefit-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+        /* Preview Section */
+        .preview-section {
+            padding: 80px 4%;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+        }
+        .preview-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .preview-content h2 { font-size: 2.25rem; color: var(--white); margin-bottom: 1.5rem; }
+        .preview-content p { color: var(--sage); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.7; }
+        .preview-features { list-style: none; }
+        .preview-features li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; color: var(--white); font-size: 0.95rem; }
+        .preview-features li svg { width: 22px; height: 22px; stroke: var(--accent); }
+        .preview-mockup {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--silver);
+            margin-bottom: 1.5rem;
+        }
+        .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .mockup-dot:nth-child(1) { background: #ff5f56; }
+        .mockup-dot:nth-child(2) { background: #ffbd2e; }
+        .mockup-dot:nth-child(3) { background: #27ca40; }
+        .mockup-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--gray); margin-left: auto; }
+        .mockup-content { padding: 1rem; background: var(--off-white); border-radius: 8px; }
+        .mockup-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px dashed var(--silver); }
+        .mockup-row:last-child { border-bottom: none; padding-top: 1rem; margin-top: 0.5rem; border-top: 2px solid var(--charcoal); }
+        .mockup-row .label { font-size: 0.85rem; color: var(--slate); }
+        .mockup-row .value { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 600; color: var(--charcoal); }
+        .mockup-row:last-child .label { font-weight: 600; color: var(--charcoal); }
+        .mockup-row:last-child .value { font-size: 1.1rem; color: var(--success); }
+
+        /* Testimonials */
+        .testimonials-section { padding: 80px 4%; background: var(--off-white); }
+        .testimonials-container { max-width: 900px; margin: 0 auto; }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.2;
+            line-height: 1;
+        }
+        .testimonial-content { position: relative; z-index: 1; }
+        .testimonial-content > p { font-size: 1.1rem; color: var(--slate); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+        .testimonial-result {
+            background: var(--success-light);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .testimonial-result svg { width: 24px; height: 24px; stroke: var(--success); }
+        .testimonial-result span { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 600; color: var(--success); }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            background: var(--forest);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .author-info h5 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; color: var(--charcoal); }
+        .author-info p { font-size: 0.85rem; color: var(--gray); font-style: normal; }
+
+        /* Donation Section */
+        .donation-section {
+            padding: 80px 4%;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            position: relative;
+        }
+        .donation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--forest) 50%, var(--accent) 100%);
+        }
+        .donation-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .donation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--danger);
+            margin-bottom: 1rem;
+        }
+        .donation-badge svg { width: 16px; height: 16px; stroke: var(--danger); }
+        .donation-content h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); color: var(--charcoal); margin-bottom: 1rem; }
+        .donation-subtitle { font-size: 1.1rem; color: var(--gray); margin-bottom: 2rem; line-height: 1.7; }
+        .donation-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
+        .donation-benefit { display: flex; gap: 1rem; align-items: flex-start; }
+        .donation-benefit-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .donation-benefit-icon svg { width: 22px; height: 22px; stroke: var(--white); }
+        .donation-benefit h4 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.25rem; }
+        .donation-benefit p { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+        .donation-types {
+            background: var(--white);
+            border: 1px solid var(--silver);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+        .donation-types h5 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+        .donation-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .donation-tags span {
+            background: var(--off-white);
+            border: 1px solid var(--silver);
+            padding: 0.4rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+        .donation-cta-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 2px solid var(--forest);
+            position: sticky;
+            top: 100px;
+        }
+        .donation-cta-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .donation-cta-header svg { width: 28px; height: 28px; stroke: var(--forest); }
+        .donation-cta-header h4 { font-size: 1.25rem; color: var(--charcoal); }
+        .donation-cta-card > p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1.5rem; line-height: 1.6; }
+        .btn-donation {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-donation:hover { transform: translateY(-2px); }
+        .btn-donation svg { width: 20px; height: 20px; stroke: var(--white); }
+        .donation-disclaimer { font-size: 0.7rem; color: var(--gray-light); margin-top: 1rem; text-align: center; line-height: 1.5; }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 100px 4%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            text-align: center;
+        }
+        .final-cta-content { max-width: 700px; margin: 0 auto; }
+        .final-cta h2 { font-size: clamp(2rem, 4vw, 2.75rem); color: var(--white); margin-bottom: 1.5rem; }
+        .final-cta > p { font-size: 1.15rem; color: var(--gray-light); margin-bottom: 2.5rem; }
+        .final-cta-form {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .final-cta-form .form-row { margin-bottom: 1rem; }
+        .final-cta-form input {
+            background: rgba(255,255,255,0.9);
+            border-color: transparent;
+        }
+        .final-cta-form input:focus { background: white; border-color: var(--accent); }
+        .final-cta-trust {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .final-cta-trust span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+        .final-cta-trust svg { width: 18px; height: 18px; stroke: var(--accent); }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 60px 4% 30px;
+            color: var(--white);
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+        .footer-brand p { color: var(--gray-light); font-size: 0.9rem; margin-top: 1rem; max-width: 280px; }
+        .footer-links h4 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.25rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.6rem; }
+        .footer-links a { color: var(--gray-light); text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .footer-bottom p { font-size: 0.85rem; color: var(--gray); }
+        .footer-bottom a { color: var(--gray-light); text-decoration: none; }
+
+        /* Floating Call Button */
+        .floating-call {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--success);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(45, 138, 95, 0.4);
+            transition: all 0.3s;
+        }
+        .floating-call:hover { transform: scale(1.05); }
+        .floating-call svg { width: 24px; height: 24px; stroke: var(--white); }
+        .floating-call .call-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .floating-call .call-label { font-size: 0.65rem; font-weight: 500; opacity: 0.9; text-transform: uppercase; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-content { padding: 3rem 5%; text-align: center; align-items: center; }
+            .hero-subtitle { margin: 0 auto 2rem; }
+            .value-props li { justify-content: center; }
+            .social-proof { justify-content: center; }
+            .hero-form-wrapper { padding: 0 5% 4rem; }
+            .lead-form { max-width: 480px; margin: 0 auto; }
+            .benefits-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .preview-container { grid-template-columns: 1fr; text-align: center; }
+            .preview-features { display: inline-block; text-align: left; }
+            .donation-container { grid-template-columns: 1fr; }
+            .donation-cta-card { position: static; max-width: 450px; margin: 0 auto; }
+            .donation-benefits { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .final-cta-trust { flex-direction: column; align-items: center; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .floating-call { bottom: 20px; right: 20px; padding: 0.85rem 1.25rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Urgency Bar -->
+    <div class="urgency-bar">
+        &#9889; <span>Limited Time:</span> Property owners are discovering <span>$50K - $500K+</span> in unclaimed tax benefits - Get your FREE calculator now
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 40 44" width="48" height="52" style="color:#1a1a1a;">
+                <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.12"/>
+                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M20 17v10M15 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-title">Smart Step Inc.</span>
+                <span class="logo-tagline">Empowering Communities, One Step at a Time</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="smartstep-about.html">About</a></li>
+            <li><a href="smartstep-impact.html">Impact</a></li>
+            <li><a href="smartstep-tax-benefits.html">Tax Benefits</a></li>
+            <li><a href="smartstep-team.html">Team</a></li>
+            <li><a href="property-donations.html">Programs</a></li>
+            <li><a href="smartstep-contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="tel:+16783005766" class="nav-phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                (678) 300-5766
+            </a>
+            <a href="smartstep-login.html" class="btn btn-secondary">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="lead-badge">&#9733; FREE DOWNLOAD</div>
+            <h1>Discover Your Property&#39;s <span class="highlight">Hidden Tax Benefits</span> in 60 Seconds</h1>
+            <p class="hero-subtitle">Our proprietary calculator reveals the LIHTC, Historic Credits, Opportunity Zone, and Energy incentives your property qualifies for - most owners miss $127,000+ annually.</p>
+            
+            <ul class="value-props">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Instant estimate of your potential tax savings
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    See which programs YOUR property qualifies for
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    5, 10, and 30-year benefit projections included
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    No obligation - keep the calculator forever
+                </li>
+            </ul>
+
+            <div class="social-proof">
+                <div class="avatars">
+                    <div class="avatar">RC</div>
+                    <div class="avatar">MJ</div>
+                    <div class="avatar">TK</div>
+                    <div class="avatar">AP</div>
+                </div>
+                <p class="social-proof-text"><strong>2,847+ property owners</strong> have used this calculator to unlock their benefits</p>
+            </div>
+        </div>
+
+        <div class="hero-form-wrapper">
+            <form class="lead-form" id="leadForm">
+                <div class="form-header">
+                    <div class="form-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                    </div>
+                    <h3>Get Your FREE Calculator</h3>
+                    <p>Instant access - no credit card required</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Property Address</label>
+                    <input type="text" placeholder="123 Main St, Atlanta, GA 30301" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Number of Units</label>
+                        <input type="number" placeholder="e.g., 24" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select required>
+                            <option value="">Select...</option>
+                            <option>Apartment (5+ units)</option>
+                            <option>Multi-Family (2-4)</option>
+                            <option>Mixed Use</option>
+                            <option>Single Family Portfolio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="John Smith" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="(678) 300-5766" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-cta">
+                    Get My Free Calculator
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+                <p class="form-security">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Your information is 100% secure and never shared
+                </p>
+
+                <div class="form-bonus">
+                    <p>&#127873; BONUS: Free 30-minute strategy call ($500 value)</p>
+                    <span>Included with your calculator download</span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <div class="benefits-header">
+                <p class="benefits-label">What&#39;s Inside</p>
+                <h2 class="benefits-title">Your Tax Benefit Calculator Includes</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h4>LIHTC Credit Estimator</h4>
+                    <p>Calculate potential Low-Income Housing Tax Credits worth up to $2M+ over 10 years for qualifying properties.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <h4>Historic Credit Qualifier</h4>
+                    <p>Discover if your property qualifies for 20% federal + up to 25% state historic rehabilitation credits.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    </div>
+                    <h4>Opportunity Zone Finder</h4>
+                    <p>Check if you are in one of 8,700+ OZ census tracts with capital gains deferral and exclusion benefits.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h4>Energy Credit Calculator</h4>
+                    <p>Estimate ITC solar credits (30%), 45L energy efficient home credits, and 179D deductions.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <h4>Multi-Year Projections</h4>
+                    <p>See your total benefit potential over 5, 10, and 30 years with detailed breakdowns by program.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h4>Action Checklist</h4>
+                    <p>Step-by-step guide showing exactly what to do next to claim your benefits with Smart Step.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Preview -->
+    <section class="preview-section">
+        <div class="preview-container">
+            <div class="preview-content">
+                <h2>See Exactly What You Are Missing</h2>
+                <p>Our calculator analyzes your property against 47 different tax incentive programs to show you the complete picture of your benefit potential.</p>
+                <ul class="preview-features">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Personalized to YOUR property</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Updated for 2024 tax law changes</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Georgia-specific incentives included</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>PDF export for your records</li>
+                </ul>
+            </div>
+            <div class="preview-mockup">
+                <div class="mockup-header">
+                    <span class="mockup-dot"></span>
+                    <span class="mockup-dot"></span>
+                    <span class="mockup-dot"></span>
+                    <span class="mockup-title">tax-benefit-calculator.pdf</span>
+                </div>
+                <div class="mockup-content">
+                    <div class="mockup-row"><span class="label">LIHTC Credits (10-yr)</span><span class="value">$680,000</span></div>
+                    <div class="mockup-row"><span class="label">Historic Rehab Credit</span><span class="value">$189,000</span></div>
+                    <div class="mockup-row"><span class="label">Energy Credits (ITC + 45L)</span><span class="value">$160,800</span></div>
+                    <div class="mockup-row"><span class="label">Property Tax Abatement</span><span class="value">$399,500</span></div>
+                    <div class="mockup-row"><span class="label">OZ Capital Gains Exclusion</span><span class="value">$185,000</span></div>
+                    <div class="mockup-row"><span class="label">TOTAL BENEFIT POTENTIAL</span><span class="value">$1,614,300</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="benefits-header">
+                <p class="benefits-label">Success Stories</p>
+                <h2 class="benefits-title">Property Owners Who Took Action</h2>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>I almost sold my 32-unit building to an out-of-state investor. The calculator showed me I was sitting on over $2 million in tax benefits I had no idea existed. Smart Step helped me access every dollar.</p>
+                    <div class="testimonial-result">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>$2,234,050 in total benefits</span>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MT</div>
+                        <div class="author-info">
+                            <h5>Marcus Thompson</h5>
+                            <p>32-Unit Apartment Owner, College Park, GA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>As a CPA, I thought I knew all the tax strategies. The calculator revealed 3 programs I had never even heard of. My client portfolio now includes LIHTC properties generating incredible returns.</p>
+                    <div class="testimonial-result">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>$4.7M secured across 8 clients</span>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:var(--accent);color:var(--charcoal);">RC</div>
+                        <div class="author-info">
+                            <h5>Robert Chen, CPA</h5>
+                            <p>Tax Advisor, Atlanta Metro Area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Donation Section -->
+    <section class="donation-section">
+        <div class="donation-container">
+            <div class="donation-content">
+                <div class="donation-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Alternative Path
+                </div>
+                <h2>Considering Donating Your Property?</h2>
+                <p class="donation-subtitle">Transform your property into a lasting legacy of community impact while receiving significant tax benefits.</p>
+                
+                <div class="donation-benefits">
+                    <div class="donation-benefit">
+                        <div class="donation-benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div>
+                            <h4>Full Fair Market Value Deduction</h4>
+                            <p>Donations to our 501(c)(3) may qualify for full FMV tax deduction</p>
+                        </div>
+                    </div>
+                    <div class="donation-benefit">
+                        <div class="donation-benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                        </div>
+                        <div>
+                            <h4>Zero Capital Gains Tax</h4>
+                            <p>Avoid capital gains entirely when donating appreciated property</p>
+                        </div>
+                    </div>
+                    <div class="donation-benefit">
+                        <div class="donation-benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <div>
+                            <h4>We Handle Everything</h4>
+                            <p>All legal, closing, and transition costs covered by Smart Step</p>
+                        </div>
+                    </div>
+                    <div class="donation-benefit">
+                        <div class="donation-benefit-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Lasting Community Impact</h4>
+                            <p>Your property becomes permanent affordable housing for generations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-types">
+                    <h5>What We Accept:</h5>
+                    <div class="donation-tags">
+                        <span>Apartment Buildings</span>
+                        <span>Multi-Family (2-4 units)</span>
+                        <span>Single-Family Homes</span>
+                        <span>Mixed-Use Properties</span>
+                        <span>Vacant Land</span>
+                        <span>Estate and Legacy Gifts</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="donation-cta-card">
+                <div class="donation-cta-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <h4>Explore Property Donation</h4>
+                </div>
+                <p>Schedule a confidential conversation to discuss how your property gift could create lasting community impact while providing potential tax benefits.</p>
+                <form class="donation-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Property Type...</option>
+                            <option>Apartment Building</option>
+                            <option>Multi-Family (2-4 units)</option>
+                            <option>Single-Family Home</option>
+                            <option>Mixed-Use Property</option>
+                            <option>Vacant Land</option>
+                            <option>Other / Not Sure</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-donation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        Discuss My Property Gift
+                    </button>
+                </form>
+                <p class="donation-disclaimer">Property donations may have tax implications. We encourage all potential donors to consult with qualified tax and legal advisors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>Do Not Leave Money on the Table</h2>
+            <p>Every day you wait is another day of benefits you are not accessing. Get your free calculator now and see exactly what your property qualifies for.</p>
+            <form class="final-cta-form">
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <input type="email" placeholder="Your email address" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <input type="tel" placeholder="Your phone number" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-cta" style="margin-top:1rem;">
+                    Send Me The Calculator
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </form>
+            <div class="final-cta-trust">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>100% Free</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Instant Download</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>No Spam, Ever</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration:none;">
+                    <svg viewBox="0 0 40 44" width="36" height="40" style="color:#c9a227;">
+                        <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.15"/>
+                        <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M20 17v10M15 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:#fff;margin-left:0.5rem;">Smart Step Inc.</span>
+                </a>
+                <p>Transforming properties into lasting affordable housing through innovative partnerships.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="smartstep-about.html">About Us</a></li>
+                    <li><a href="smartstep-impact.html">Our Impact</a></li>
+                    <li><a href="smartstep-team.html">Team</a></li>
+                    <li><a href="smartstep-careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="smartstep-tax-benefits.html">Tax Benefits</a></li>
+                    <li><a href="index.html">Free Assessment</a></li>
+                    <li><a href="smartstep-website.html">Partner Programs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="property-donations.html">Property Donations</a></li>
+                    <li><a href="housing-partnerships.html">Housing Partnerships</a></li>
+                    <li><a href="ghana-donations.html">Ghana Programs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+16783005766">(678) 300-5766</a></li>
+                    <li><a href="mailto:support@smartstepinc.org">support@smartstepinc.org</a></li>
+                    <li><a href="smartstep-contact.html">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&#169; 2024 Smart Step Inc. All rights reserved. <a href="smartstep-privacy.html">Privacy Policy</a> &#183; <a href="smartstep-terms.html">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Floating Call Button -->
+    <a href="tel:+16783005766" class="floating-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="call-text">
+            <span class="call-label">Call Now</span>
+            (678) 300-5766
+        </span>
+    </a>
+
+    
+    <script>
+    document.querySelectorAll('form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var data = {};
+            var inputs = this.querySelectorAll('input, select, textarea');
+            inputs.forEach(function(el) {
+                var label = el.name || el.placeholder || el.type || 'Field';
+                if (el.value && el.type !== 'hidden') data[label] = el.value;
+            });
+            var subject = encodeURIComponent('Smart Step - Website Inquiry');
+            var body = 'SMART STEP INC. - WEBSITE INQUIRY\n==================================\n\n';
+            for (var key in data) { body += key + ': ' + data[key] + '\n'; }
+            body += '\nSubmitted: ' + new Date().toLocaleString();
+            body = encodeURIComponent(body);
+            var emails = 'blackwelltracey@yahoo.com,will@smartstepinc.org,bebe@localevictions.io,will@localevictions.io';
+            window.open('mailto:' + emails + '?subject=' + subject + '&body=' + body, '_self');
+            this.reset();
+            alert('Thank you! Your inquiry has been submitted.');
+        });
+    });
+    </script>
+</body>
+</html>

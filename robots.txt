@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://smartstepinc.org/sitemap.xml
+
+# Block internal/auth pages from indexing
+Disallow: /smartstep-login.html
+Disallow: /smartstep-dashboard.html
+Disallow: /smartstep-dashboard-supabase.html

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Dashboard | Smart Step Inc.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Supabase JS -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    
+    <!-- React -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* ============================================
+           SMART STEP DASHBOARD - COMPLETE STYLES
+           ============================================ */
+        :root {
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2d2d2d;
+            --slate: #4a4a4a;
+            --gray: #6b6b6b;
+            --gray-light: #9a9a9a;
+            --silver: #e5e5e5;
+            --off-white: #f5f7fa;
+            --white: #ffffff;
+            --accent: #c9a227;
+            --accent-light: #f5f0e1;
+            --forest: #2d4a3e;
+            --forest-light: #3d6352;
+            --sage: #7d9d8c;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --info: #3b82f6;
+            --info-light: #dbeafe;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--charcoal); }
+        
+        /* Loading & Auth Screens */
+        .loading-screen, .auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+        }
+        .loading-content, .auth-card {
+            text-align: center;
+            color: var(--white);
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .auth-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            color: var(--charcoal);
+        }
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .auth-logo span {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .auth-card h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .auth-card > p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            background: var(--off-white);
+            border-radius: 8px;
+            padding: 4px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .auth-tab.active {
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--silver);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            width: 100%;
+        }
+        .btn-primary {
+            background: var(--forest);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--forest-light);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--charcoal);
+            border: 1px solid var(--silver);
+        }
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        .error-message {
+            background: var(--danger-light);
+            color: var(--danger);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .success-message {
+            background: var(--success-light);
+            color: var(--success);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--charcoal);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+        }
+        .sidebar-logo span {
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--gray-light);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--white);
+        }
+        .nav-item.active {
+            background: var(--forest);
+            color: var(--white);
+        }
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+        }
+        .nav-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .nav-badge {
+            margin-left: auto;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .user-details { flex: 1; }
+        .user-name {
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .user-role {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+        .header {
+            background: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--silver);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .header-title p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .page-content {
+            padding: 2rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--silver);
+        }
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        .stat-icon.green { background: var(--success-light); }
+        .stat-icon.green svg { stroke: var(--success); }
+        .stat-icon.blue { background: var(--info-light); }
+        .stat-icon.blue svg { stroke: var(--info); }
+        .stat-icon.yellow { background: var(--warning-light); }
+        .stat-icon.yellow svg { stroke: var(--warning); }
+        .stat-icon.purple { background: #ede9fe; }
+        .stat-icon.purple svg { stroke: #7c3aed; }
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--silver);
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--silver);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            background: var(--off-white);
+            border-bottom: 1px solid var(--silver);
+        }
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--silver);
+            font-size: 0.9rem;
+        }
+        .table tr:last-child td { border-bottom: none; }
+        .table tr:hover { background: var(--off-white); }
+        
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-warning { background: var(--warning-light); color: var(--warning); }
+        .badge-danger { background: var(--danger-light); color: var(--danger); }
+        .badge-info { background: var(--info-light); color: var(--info); }
+        .badge-gray { background: var(--silver); color: var(--gray); }
+        
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        /* Property Cards */
+        .property-card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--silver);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .property-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: var(--forest);
+        }
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .property-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .property-address {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .property-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .property-stat { text-align: center; }
+        .property-stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .property-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        /* Calculator */
+        .calculator-result {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .calculator-total {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .calculator-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .benefit-breakdown { display: grid; gap: 1rem; }
+        .benefit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--off-white);
+            border-radius: 8px;
+        }
+        .benefit-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .benefit-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .benefit-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--forest);
+        }
+        
+        /* Activity Feed */
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--silver);
+        }
+        .activity-item:last-child { border-bottom: none; }
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .activity-icon svg { width: 18px; height: 18px; }
+        .activity-content { flex: 1; }
+        .activity-text {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        /* Messages */
+        .message-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .message-item:hover { background: var(--off-white); }
+        .message-item.unread { background: var(--accent-light); }
+        .message-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        .message-preview {
+            font-size: 0.85rem;
+            color: var(--gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: auto;
+        }
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--silver);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title { font-size: 1.25rem; font-weight: 600; }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: var(--off-white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-body { padding: 1.5rem; }
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--silver);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+        }
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--gray-light);
+            margin-bottom: 1rem;
+        }
+        .empty-state h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect, createContext, useContext } = React;
+        
+        // ============================================
+        // SUPABASE CONFIGURATION
+        // ============================================
+        // IMPORTANT: Replace these with your Supabase credentials
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL';  // e.g., 'https://abcdefgh.supabase.co'
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';  // Your anon/public key
+        
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // ============================================
+        // AUTH CONTEXT
+        // ============================================
+        const AuthContext = createContext(null);
+        
+        function AuthProvider({ children }) {
+            const [user, setUser] = useState(null);
+            const [profile, setProfile] = useState(null);
+            const [loading, setLoading] = useState(true);
+            
+            useEffect(() => {
+                // Check active session
+                supabase.auth.getSession().then(({ data: { session } }) => {
+                    setUser(session?.user ?? null);
+                    if (session?.user) {
+                        fetchProfile(session.user.id);
+                    } else {
+                        setLoading(false);
+                    }
+                });
+                
+                // Listen for auth changes
+                const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+                    setUser(session?.user ?? null);
+                    if (session?.user) {
+                        fetchProfile(session.user.id);
+                    } else {
+                        setProfile(null);
+                        setLoading(false);
+                    }
+                });
+                
+                return () => subscription.unsubscribe();
+            }, []);
+            
+            const fetchProfile = async (userId) => {
+                const { data, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', userId)
+                    .single();
+                
+                if (data) setProfile(data);
+                setLoading(false);
+            };
+            
+            const signUp = async (email, password, firstName, lastName) => {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: { first_name: firstName, last_name: lastName }
+                    }
+                });
+                return { data, error };
+            };
+            
+            const signIn = async (email, password) => {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+                return { data, error };
+            };
+            
+            const signOut = async () => {
+                await supabase.auth.signOut();
+            };
+            
+            return (
+                <AuthContext.Provider value={{ user, profile, loading, signUp, signIn, signOut, fetchProfile }}>
+                    {children}
+                </AuthContext.Provider>
+            );
+        }
+        
+        const useAuth = () => useContext(AuthContext);
+        
+        // ============================================
+        // ICONS
+        // ============================================
+        const Icons = {
+            Home: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+            Building: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>,
+            Calculator: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/></svg>,
+            FileText: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
+            MessageSquare: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+            Settings: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>,
+            LogOut: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>,
+            Plus: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+            DollarSign: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
+            Users: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>,
+            CheckCircle: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+            X: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+            Download: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+            Eye: () => <svg viewBox="0 0 24 24" fill="none" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>,
+        };
+        
+        // ============================================
+        // AUTH SCREEN
+        // ============================================
+        function AuthScreen() {
+            const { signIn, signUp } = useAuth();
+            const [mode, setMode] = useState('login');
+            const [loading, setLoading] = useState(false);
+            const [error, setError] = useState('');
+            const [success, setSuccess] = useState('');
+            
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [firstName, setFirstName] = useState('');
+            const [lastName, setLastName] = useState('');
+            
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setLoading(true);
+                setError('');
+                setSuccess('');
+                
+                if (mode === 'login') {
+                    const { error } = await signIn(email, password);
+                    if (error) setError(error.message);
+                } else {
+                    const { data, error } = await signUp(email, password, firstName, lastName);
+                    if (error) {
+                        setError(error.message);
+                    } else {
+                        setSuccess('Account created! Please check your email to verify your account.');
+                        setMode('login');
+                    }
+                }
+                setLoading(false);
+            };
+            
+            return (
+                <div className="auth-screen">
+                    <div className="auth-card">
+                        <div className="auth-logo">
+                            <svg viewBox="0 0 40 44" width="44" height="48" style={{color:'#1a1a1a'}}>
+                                <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" strokeWidth="2"/>
+                                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.12"/>
+                            </svg>
+                            <span>Smart Step</span>
+                        </div>
+                        
+                        <h1>{mode === 'login' ? 'Welcome Back' : 'Create Account'}</h1>
+                        <p>{mode === 'login' ? 'Sign in to access your partner dashboard' : 'Join Smart Step as a property partner'}</p>
+                        
+                        <div className="auth-tabs">
+                            <div className={`auth-tab ${mode === 'login' ? 'active' : ''}`} onClick={() => setMode('login')}>Sign In</div>
+                            <div className={`auth-tab ${mode === 'signup' ? 'active' : ''}`} onClick={() => setMode('signup')}>Sign Up</div>
+                        </div>
+                        
+                        {error && <div className="error-message">{error}</div>}
+                        {success && <div className="success-message">{success}</div>}
+                        
+                        <form onSubmit={handleSubmit}>
+                            {mode === 'signup' && (
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label className="form-label">First Name</label>
+                                        <input type="text" className="form-input" value={firstName} onChange={e => setFirstName(e.target.value)} required />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Last Name</label>
+                                        <input type="text" className="form-input" value={lastName} onChange={e => setLastName(e.target.value)} required />
+                                    </div>
+                                </div>
+                            )}
+                            
+                            <div className="form-group">
+                                <label className="form-label">Email Address</label>
+                                <input type="email" className="form-input" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
+                            </div>
+                            
+                            <div className="form-group">
+                                <label className="form-label">Password</label>
+                                <input type="password" className="form-input" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" required minLength={6} />
+                            </div>
+                            
+                            <button type="submit" className="btn btn-primary" disabled={loading}>
+                                {loading ? 'Please wait...' : (mode === 'login' ? 'Sign In' : 'Create Account')}
+                            </button>
+                        </form>
+                        
+                        <div style={{marginTop: '1.5rem', textAlign: 'center'}}>
+                            <a href="index.html" style={{color: 'var(--gray)', fontSize: '0.9rem'}}>← Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        
+        // ============================================
+        // DASHBOARD COMPONENT
+        // ============================================
+        function Dashboard({ properties, messages, setCurrentPage }) {
+            const totalUnits = properties.reduce((sum, p) => sum + (p.units || 0), 0);
+            const totalBenefits = properties.reduce((sum, p) => sum + (p.estimated_value || 0) * 0.5, 0);
+            const activeProperties = properties.filter(p => p.status === 'active').length;
+            const unreadMessages = messages.filter(m => !m.is_read).length;
+            
+            return (
+                <>
+                    <div className="stats-grid">
+                        <div className="stat-card">
+                            <div className="stat-header">
+                                <div className="stat-icon green"><Icons.Building /></div>
+                            </div>
+                            <div className="stat-value">{properties.length}</div>
+                            <div className="stat-label">Total Properties</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-header">
+                                <div className="stat-icon blue"><Icons.DollarSign /></div>
+                            </div>
+                            <div className="stat-value">${(totalBenefits / 1000000).toFixed(1)}M</div>
+                            <div className="stat-label">Est. Tax Benefits</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-header">
+                                <div className="stat-icon yellow"><Icons.CheckCircle /></div>
+                            </div>
+                            <div className="stat-value">{activeProperties}</div>
+                            <div className="stat-label">Active Properties</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-header">
+                                <div className="stat-icon purple"><Icons.Users /></div>
+                            </div>
+                            <div className="stat-value">{totalUnits}</div>
+                            <div className="stat-label">Total Units</div>
+                        </div>
+                    </div>
+                    
+                    <div className="grid-3">
+                        <div className="card">
+                            <div className="card-header">
+                                <span className="card-title">Your Properties</span>
+                                <button className="btn btn-sm btn-primary" onClick={() => setCurrentPage('properties')}>
+                                    <Icons.Plus /> Add
+                                </button>
+                            </div>
+                            <div className="card-body" style={{padding: 0}}>
+                                {properties.length === 0 ? (
+                                    <div className="empty-state">
+                                        <Icons.Building />
+                                        <h3>No Properties Yet</h3>
+                                        <p>Add your first property to get started.</p>
+                                        <button className="btn btn-primary" onClick={() => setCurrentPage('properties')}>
+                                            <Icons.Plus /> Add Property
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Property</th>
+                                                <th>Units</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {properties.slice(0, 5).map(p => (
+                                                <tr key={p.id}>
+                                                    <td>
+                                                        <div style={{fontWeight: 500}}>{p.name}</div>
+                                                        <div style={{fontSize: '0.8rem', color: 'var(--gray)'}}>{p.city}, {p.state}</div>
+                                                    </td>
+                                                    <td>{p.units}</td>
+                                                    <td>
+                                                        <span className={`badge badge-${p.status === 'active' ? 'success' : 'warning'}`}>
+                                                            {p.status}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                )}
+                            </div>
+                        </div>
+                        
+                        <div className="card">
+                            <div className="card-header">
+                                <span className="card-title">Messages</span>
+                                {unreadMessages > 0 && <span className="badge badge-danger">{unreadMessages} new</span>}
+                            </div>
+                            <div className="card-body" style={{padding: '0.5rem'}}>
+                                {messages.length === 0 ? (
+                                    <div className="empty-state">
+                                        <Icons.MessageSquare />
+                                        <h3>No Messages</h3>
+                                        <p>Your messages will appear here.</p>
+                                    </div>
+                                ) : (
+                                    messages.slice(0, 3).map(m => (
+                                        <div key={m.id} className={`message-item ${!m.is_read ? 'unread' : ''}`}>
+                                            <div className="message-avatar">{m.from_name.split(' ').map(n => n[0]).join('')}</div>
+                                            <div className="message-content">
+                                                <div className="message-header">
+                                                    <span className="message-sender">{m.from_name}</span>
+                                                    <span className="message-time">{new Date(m.created_at).toLocaleDateString()}</span>
+                                                </div>
+                                                <div className="message-preview">{m.subject}</div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </>
+            );
+        }
+        
+        // ============================================
+        // PROPERTIES COMPONENT
+        // ============================================
+        function Properties({ properties, refreshData }) {
+            const { user } = useAuth();
+            const [showModal, setShowModal] = useState(false);
+            const [saving, setSaving] = useState(false);
+            const [formData, setFormData] = useState({
+                name: '', address: '', city: '', zip_code: '',
+                property_type: 'apartment', units: '', year_built: '', estimated_value: ''
+            });
+            
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setSaving(true);
+                
+                const { error } = await supabase.from('properties').insert({
+                    user_id: user.id,
+                    name: formData.name,
+                    address: formData.address,
+                    city: formData.city,
+                    state: 'GA',
+                    zip_code: formData.zip_code,
+                    property_type: formData.property_type,
+                    units: parseInt(formData.units) || 1,
+                    year_built: parseInt(formData.year_built) || null,
+                    estimated_value: parseFloat(formData.estimated_value) || null,
+                    status: 'pending'
+                });
+                
+                if (!error) {
+                    setShowModal(false);
+                    setFormData({ name: '', address: '', city: '', zip_code: '', property_type: 'apartment', units: '', year_built: '', estimated_value: '' });
+                    refreshData();
+                }
+                setSaving(false);
+            };
+            
+            return (
+                <>
+                    <div style={{display: 'flex', justifyContent: 'flex-end', marginBottom: '1.5rem'}}>
+                        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+                            <Icons.Plus /> Add Property
+                        </button>
+                    </div>
+                    
+                    <div className="grid-2">
+                        {properties.map(p => (
+                            <div key={p.id} className="property-card">
+                                <div className="property-header">
+                                    <div>
+                                        <div className="property-name">{p.name}</div>
+                                        <div className="property-address">{p.address}, {p.city}, {p.state} {p.zip_code}</div>
+                                    </div>
+                                    <span className={`badge badge-${p.status === 'active' ? 'success' : 'warning'}`}>
+                                        {p.status}
+                                    </span>
+                                </div>
+                                <div className="property-stats">
+                                    <div className="property-stat">
+                                        <div className="property-stat-value">{p.units}</div>
+                                        <div className="property-stat-label">Units</div>
+                                    </div>
+                                    <div className="property-stat">
+                                        <div className="property-stat-value" style={{color: 'var(--forest)'}}>
+                                            ${((p.estimated_value || 0) * 0.5 / 1000000).toFixed(2)}M
+                                        </div>
+                                        <div className="property-stat-label">Est. Benefits</div>
+                                    </div>
+                                    <div className="property-stat">
+                                        <div className="property-stat-value">{p.year_built || 'N/A'}</div>
+                                        <div className="property-stat-label">Year Built</div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                        
+                        <div className="property-card" style={{border: '2px dashed var(--silver)', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '180px', cursor: 'pointer'}} onClick={() => setShowModal(true)}>
+                            <div style={{textAlign: 'center', color: 'var(--gray)'}}>
+                                <Icons.Plus style={{width: 48, height: 48, stroke: 'var(--gray-light)', marginBottom: '0.5rem'}} />
+                                <div style={{fontWeight: 500}}>Add New Property</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {showModal && (
+                        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+                            <div className="modal" onClick={e => e.stopPropagation()}>
+                                <div className="modal-header">
+                                    <span className="modal-title">Add New Property</span>
+                                    <button className="modal-close" onClick={() => setShowModal(false)}><Icons.X /></button>
+                                </div>
+                                <form onSubmit={handleSubmit}>
+                                    <div className="modal-body">
+                                        <div className="form-group">
+                                            <label className="form-label">Property Name *</label>
+                                            <input type="text" className="form-input" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Street Address *</label>
+                                            <input type="text" className="form-input" value={formData.address} onChange={e => setFormData({...formData, address: e.target.value})} required />
+                                        </div>
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">City *</label>
+                                                <input type="text" className="form-input" value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} required />
+                                            </div>
+                                            <div className="form-group">
+                                                <label className="form-label">ZIP Code *</label>
+                                                <input type="text" className="form-input" value={formData.zip_code} onChange={e => setFormData({...formData, zip_code: e.target.value})} required />
+                                            </div>
+                                        </div>
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Units *</label>
+                                                <input type="number" className="form-input" value={formData.units} onChange={e => setFormData({...formData, units: e.target.value})} required />
+                                            </div>
+                                            <div className="form-group">
+                                                <label className="form-label">Property Type</label>
+                                                <select className="form-input" value={formData.property_type} onChange={e => setFormData({...formData, property_type: e.target.value})}>
+                                                    <option value="apartment">Apartment (5+ units)</option>
+                                                    <option value="multi_family">Multi-Family (2-4)</option>
+                                                    <option value="mixed_use">Mixed Use</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Year Built</label>
+                                                <input type="number" className="form-input" value={formData.year_built} onChange={e => setFormData({...formData, year_built: e.target.value})} />
+                                            </div>
+                                            <div className="form-group">
+                                                <label className="form-label">Estimated Value ($)</label>
+                                                <input type="number" className="form-input" value={formData.estimated_value} onChange={e => setFormData({...formData, estimated_value: e.target.value})} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="modal-footer">
+                                        <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
+                                        <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving...' : 'Add Property'}</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    )}
+                </>
+            );
+        }
+        
+        // ============================================
+        // CALCULATOR COMPONENT
+        // ============================================
+        function Calculator() {
+            const [units, setUnits] = useState(32);
+            const [propertyValue, setPropertyValue] = useState(2500000);
+            const [yearBuilt, setYearBuilt] = useState(1975);
+            
+            const lihtc = units * 15000 * 10;
+            const historic = yearBuilt < 1980 ? propertyValue * 0.45 : 0;
+            const energy = units * 5000;
+            const propertyTax = propertyValue * 0.015 * 15;
+            const total = lihtc + historic + energy + propertyTax;
+            
+            return (
+                <div className="grid-2">
+                    <div className="card">
+                        <div className="card-header"><span className="card-title">Property Details</span></div>
+                        <div className="card-body">
+                            <div className="form-group">
+                                <label className="form-label">Number of Units</label>
+                                <input type="number" className="form-input" value={units} onChange={e => setUnits(parseInt(e.target.value) || 0)} />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Estimated Property Value ($)</label>
+                                <input type="number" className="form-input" value={propertyValue} onChange={e => setPropertyValue(parseInt(e.target.value) || 0)} />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Year Built</label>
+                                <input type="number" className="form-input" value={yearBuilt} onChange={e => setYearBuilt(parseInt(e.target.value) || 0)} />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div className="calculator-result">
+                            <div className="calculator-label">Estimated Total Benefits (10 Years)</div>
+                            <div className="calculator-total">${(total / 1000000).toFixed(2)}M</div>
+                        </div>
+                        
+                        <div className="card">
+                            <div className="card-header"><span className="card-title">Benefit Breakdown</span></div>
+                            <div className="card-body">
+                                <div className="benefit-breakdown">
+                                    <div className="benefit-item">
+                                        <div className="benefit-name"><div className="benefit-dot" style={{background: 'var(--forest)'}}></div><span>LIHTC Credits</span></div>
+                                        <span className="benefit-value">${lihtc.toLocaleString()}</span>
+                                    </div>
+                                    <div className="benefit-item">
+                                        <div className="benefit-name"><div className="benefit-dot" style={{background: 'var(--accent)'}}></div><span>Historic Rehab</span></div>
+                                        <span className="benefit-value">${historic.toLocaleString()}</span>
+                                    </div>
+                                    <div className="benefit-item">
+                                        <div className="benefit-name"><div className="benefit-dot" style={{background: 'var(--info)'}}></div><span>Energy Credits</span></div>
+                                        <span className="benefit-value">${energy.toLocaleString()}</span>
+                                    </div>
+                                    <div className="benefit-item">
+                                        <div className="benefit-name"><div className="benefit-dot" style={{background: 'var(--success)'}}></div><span>Property Tax Abatement</span></div>
+                                        <span className="benefit-value">${propertyTax.toLocaleString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        
+        // ============================================
+        // SETTINGS COMPONENT
+        // ============================================
+        function Settings() {
+            const { user, profile, fetchProfile } = useAuth();
+            const [saving, setSaving] = useState(false);
+            const [formData, setFormData] = useState({
+                first_name: profile?.first_name || '',
+                last_name: profile?.last_name || '',
+                phone: profile?.phone || '',
+                company_name: profile?.company_name || ''
+            });
+            
+            useEffect(() => {
+                if (profile) {
+                    setFormData({
+                        first_name: profile.first_name || '',
+                        last_name: profile.last_name || '',
+                        phone: profile.phone || '',
+                        company_name: profile.company_name || ''
+                    });
+                }
+            }, [profile]);
+            
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setSaving(true);
+                
+                const { error } = await supabase
+                    .from('profiles')
+                    .update(formData)
+                    .eq('id', user.id);
+                
+                if (!error) {
+                    fetchProfile(user.id);
+                    alert('Profile updated successfully!');
+                }
+                setSaving(false);
+            };
+            
+            return (
+                <div className="grid-2">
+                    <div className="card">
+                        <div className="card-header"><span className="card-title">Account Settings</span></div>
+                        <div className="card-body">
+                            <form onSubmit={handleSubmit}>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label className="form-label">First Name</label>
+                                        <input type="text" className="form-input" value={formData.first_name} onChange={e => setFormData({...formData, first_name: e.target.value})} />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Last Name</label>
+                                        <input type="text" className="form-input" value={formData.last_name} onChange={e => setFormData({...formData, last_name: e.target.value})} />
+                                    </div>
+                                </div>
+                                <div className="form-group">
+                                    <label className="form-label">Email Address</label>
+                                    <input type="email" className="form-input" value={user?.email || ''} disabled style={{background: 'var(--off-white)'}} />
+                                </div>
+                                <div className="form-group">
+                                    <label className="form-label">Phone Number</label>
+                                    <input type="tel" className="form-input" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+                                </div>
+                                <div className="form-group">
+                                    <label className="form-label">Company Name</label>
+                                    <input type="text" className="form-input" value={formData.company_name} onChange={e => setFormData({...formData, company_name: e.target.value})} />
+                                </div>
+                                <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        
+        // ============================================
+        // MAIN APP COMPONENT
+        // ============================================
+        function MainApp() {
+            const { user, profile, signOut } = useAuth();
+            const [currentPage, setCurrentPage] = useState('dashboard');
+            const [properties, setProperties] = useState([]);
+            const [messages, setMessages] = useState([]);
+            const [loading, setLoading] = useState(true);
+            
+            const fetchData = async () => {
+                setLoading(true);
+                
+                // Fetch properties
+                const { data: propertiesData } = await supabase
+                    .from('properties')
+                    .select('*')
+                    .eq('user_id', user.id)
+                    .order('created_at', { ascending: false });
+                
+                if (propertiesData) setProperties(propertiesData);
+                
+                // Fetch messages
+                const { data: messagesData } = await supabase
+                    .from('messages')
+                    .select('*')
+                    .eq('user_id', user.id)
+                    .order('created_at', { ascending: false });
+                
+                if (messagesData) setMessages(messagesData);
+                
+                setLoading(false);
+            };
+            
+            useEffect(() => {
+                if (user) fetchData();
+            }, [user]);
+            
+            const unreadCount = messages.filter(m => !m.is_read).length;
+            const userName = profile ? `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || 'Partner' : 'Partner';
+            const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase() || 'P';
+            
+            const pages = {
+                dashboard: { title: 'Dashboard', subtitle: `Welcome back, ${profile?.first_name || 'Partner'}!`, component: <Dashboard properties={properties} messages={messages} setCurrentPage={setCurrentPage} /> },
+                properties: { title: 'Properties', subtitle: 'Manage your property portfolio', component: <Properties properties={properties} refreshData={fetchData} /> },
+                calculator: { title: 'Tax Calculator', subtitle: 'Estimate your potential benefits', component: <Calculator /> },
+                settings: { title: 'Settings', subtitle: 'Manage your account preferences', component: <Settings /> },
+            };
+            
+            return (
+                <>
+                    <aside className="sidebar">
+                        <div className="sidebar-logo">
+                            <svg viewBox="0 0 40 44" width="36" height="40" style={{color:'#c9a227'}}>
+                                <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" strokeWidth="2"/>
+                                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.15"/>
+                            </svg>
+                            <span>Smart Step</span>
+                        </div>
+                        
+                        <nav>
+                            <div className="nav-section">
+                                <div className="nav-section-title">Main</div>
+                                <div className={`nav-item ${currentPage === 'dashboard' ? 'active' : ''}`} onClick={() => setCurrentPage('dashboard')}>
+                                    <Icons.Home /><span>Dashboard</span>
+                                </div>
+                                <div className={`nav-item ${currentPage === 'properties' ? 'active' : ''}`} onClick={() => setCurrentPage('properties')}>
+                                    <Icons.Building /><span>Properties</span>
+                                </div>
+                                <div className={`nav-item ${currentPage === 'calculator' ? 'active' : ''}`} onClick={() => setCurrentPage('calculator')}>
+                                    <Icons.Calculator /><span>Tax Calculator</span>
+                                </div>
+                            </div>
+                            
+                            <div className="nav-section">
+                                <div className="nav-section-title">Account</div>
+                                <div className={`nav-item ${currentPage === 'settings' ? 'active' : ''}`} onClick={() => setCurrentPage('settings')}>
+                                    <Icons.Settings /><span>Settings</span>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <div className="sidebar-footer">
+                            <div className="user-info">
+                                <div className="user-avatar">{userInitials}</div>
+                                <div className="user-details">
+                                    <div className="user-name">{userName}</div>
+                                    <div className="user-role">Property Partner</div>
+                                </div>
+                            </div>
+                            <div className="nav-item" style={{marginTop: '0.5rem'}} onClick={signOut}>
+                                <Icons.LogOut /><span>Sign Out</span>
+                            </div>
+                        </div>
+                    </aside>
+                    
+                    <main className="main-content">
+                        <header className="header">
+                            <div className="header-title">
+                                <h1>{pages[currentPage].title}</h1>
+                                <p>{pages[currentPage].subtitle}</p>
+                            </div>
+                        </header>
+                        
+                        <div className="page-content">
+                            {loading ? (
+                                <div style={{textAlign: 'center', padding: '3rem'}}>
+                                    <div className="spinner"></div>
+                                    <p>Loading...</p>
+                                </div>
+                            ) : pages[currentPage].component}
+                        </div>
+                    </main>
+                </>
+            );
+        }
+        
+        // ============================================
+        // ROOT APP
+        // ============================================
+        function App() {
+            const { user, loading } = useAuth();
+            
+            if (loading) {
+                return (
+                    <div className="loading-screen">
+                        <div className="loading-content">
+                            <div className="spinner"></div>
+                            <p style={{color: 'white'}}>Loading...</p>
+                        </div>
+                    </div>
+                );
+            }
+            
+            return user ? <MainApp /> : <AuthScreen />;
+        }
+        
+        // ============================================
+        // RENDER
+        // ============================================
+        ReactDOM.createRoot(document.getElementById('root')).render(
+            <AuthProvider>
+                <App />
+            </AuthProvider>
+        );
+    </script>
+</body>
+</html>

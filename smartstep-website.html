@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Programs | Smart Step Inc. Nonprofit Housing</title>
+    <meta name="description" content="Smart Step Inc. partner programs connect property owners with nonprofit housing preservation, offering community impact and potential tax benefits through structured donations.">
+    <link rel="canonical" href="https://smartstepinc.org/smartstep-website.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Partner Programs | Smart Step Inc. Nonprofit Housing">
+    <meta property="og:description" content="Smart Step Inc. partner programs connect property owners with nonprofit housing preservation, offering community impact and potential tax benefits through structured donations.">
+    <meta property="og:url" content="https://smartstepinc.org/smartstep-website.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart Step Inc.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Partner Programs | Smart Step Inc. Nonprofit Housing">
+    <meta name="twitter:description" content="Smart Step Inc. partner programs connect property owners with nonprofit housing preservation, offering community impact and potential tax benefits through structured donations.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Partner Programs | Smart Step Inc. Nonprofit Housing",
+      "url": "https://smartstepinc.org/smartstep-website.html",
+      "description": "Smart Step Inc. partner programs connect property owners with nonprofit housing preservation, offering community impact and potential tax benefits through structured donations.",
+      "publisher": {
+        "@type": "NonprofitOrganization",
+        "name": "Smart Step Inc."
+      }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2d2d2d;
+            --slate: #4a4a4a;
+            --gray: #6b6b6b;
+            --gray-light: #9a9a9a;
+            --silver: #e5e5e5;
+            --off-white: #f8f8f8;
+            --white: #ffffff;
+            --accent: #c9a227;
+            --accent-light: #dbb84a;
+            --accent-dark: #a8861f;
+            --forest: #2d4a3e;
+            --forest-light: #3d6352;
+            --sage: #7d9d8c;
+            --success: #2d8a5f;
+            --success-light: #e8f5ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.25;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--silver);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.75rem 4%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .logo-icon {
+            color: var(--charcoal);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--gray);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.6rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--charcoal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal);
+            border: 1.5px solid var(--charcoal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--charcoal);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-light {
+            background: var(--white);
+            color: var(--charcoal);
+        }
+
+        .btn-light:hover {
+            background: var(--off-white);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 4% 80px;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 50%, var(--slate) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.08;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+            line-height: 1.8;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-stat .label {
+            font-size: 0.85rem;
+            color: var(--gray-light);
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--silver);
+        }
+
+        .hero-card-header h3 {
+            font-size: 1.25rem;
+            color: var(--charcoal);
+        }
+
+        .hero-card-badge {
+            background: var(--success-light);
+            color: var(--success);
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pathway-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pathway-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--off-white);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .pathway-option:hover {
+            border-color: var(--accent);
+            background: rgba(201, 162, 39, 0.05);
+        }
+
+        .pathway-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--charcoal);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pathway-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--white);
+        }
+
+        .pathway-option h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .pathway-option p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .pathway-option .arrow {
+            margin-left: auto;
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .pathway-option:hover .arrow {
+            background: var(--accent);
+        }
+
+        .pathway-option .arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--charcoal);
+        }
+
+        .pathway-option:hover .arrow svg {
+            stroke: var(--white);
+        }
+
+        /* Floating elements */
+        .floating-stat {
+            position: absolute;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            z-index: 3;
+        }
+
+        .floating-stat.top-right {
+            top: -20px;
+            right: -30px;
+        }
+
+        .floating-stat.bottom-left {
+            bottom: 30px;
+            left: -40px;
+        }
+
+        .floating-stat .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .floating-stat .label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 4%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--white);
+        }
+
+        .pathways-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .pathway-card {
+            background: var(--off-white);
+            border-radius: 16px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pathway-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .pathway-card.partner::before {
+            background: linear-gradient(90deg, var(--charcoal) 0%, var(--slate) 100%);
+        }
+
+        .pathway-card.donate::before {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .pathway-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pathway-header-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pathway-card.partner .pathway-header-icon {
+            background: var(--charcoal);
+        }
+
+        .pathway-card.donate .pathway-header-icon {
+            background: var(--accent);
+        }
+
+        .pathway-header-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--white);
+        }
+
+        .pathway-header h3 {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .pathway-card > p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .pathway-steps {
+            list-style: none;
+        }
+
+        .pathway-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--silver);
+        }
+
+        .pathway-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .pathway-card.donate .step-number {
+            background: var(--accent);
+            color: var(--charcoal);
+        }
+
+        .pathway-step h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .pathway-step p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .pathway-card .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .impact-section .section-label {
+            color: var(--accent);
+        }
+
+        .impact-section .section-title {
+            color: var(--white);
+        }
+
+        .impact-section .section-subtitle {
+            color: var(--gray-light);
+        }
+
+        .impact-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+        }
+
+        .impact-stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-stat .label {
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+
+        /* Partnership Models */
+        .models-section {
+            background: var(--off-white);
+        }
+
+        .models-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .model-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--silver);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .model-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--off-white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover .model-icon {
+            background: var(--charcoal);
+        }
+
+        .model-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover .model-icon svg {
+            stroke: var(--white);
+        }
+
+        .model-card h3 {
+            font-size: 1.35rem;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+
+        .model-card > p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .model-features {
+            list-style: none;
+        }
+
+        .model-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--slate);
+        }
+
+        .model-features li svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--success);
+            flex-shrink: 0;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--off-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-content p {
+            font-size: 1.05rem;
+            color: var(--slate);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-style: normal;
+        }
+
+        /* EvictIQ Integration */
+        .evictiq-section {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .evictiq-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            bottom: -200px;
+            right: -100px;
+        }
+
+        .evictiq-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .evictiq-text h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .evictiq-text > p {
+            color: var(--sage);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .evictiq-features {
+            list-style: none;
+        }
+
+        .evictiq-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .evictiq-features li svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .evictiq-features li h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .evictiq-features li p {
+            font-size: 0.9rem;
+            color: var(--sage);
+        }
+
+        .evictiq-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .evictiq-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .evictiq-stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .evictiq-stat .label {
+            font-size: 0.9rem;
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--off-white);
+            padding: 100px 4%;
+        }
+
+        .cta-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--charcoal);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            top: -100px;
+            left: -100px;
+        }
+
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .cta-card h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card > p {
+            color: var(--gray-light);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 80px 4% 40px;
+            color: var(--white);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand .logo-icon {
+            color: var(--accent);
+        }
+
+        .footer-brand .logo-title {
+            color: var(--white);
+        }
+
+        .footer-brand .logo-tagline {
+            color: var(--gray-light);
+        }
+
+        .footer-brand > p {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            max-width: 280px;
+        }
+
+        .footer-certifications {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-cert {
+            padding: 0.4rem 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--gray-light);
+        }
+
+        .footer-links h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: var(--gray-light);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .floating-stat {
+                display: none;
+            }
+
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .models-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .pathways-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .evictiq-content {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 5% 60px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-card {
+                padding: 3rem 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .footer-certifications {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="index.html" class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 44" width="48" height="52">
+                <!-- Outer shield -->
+                <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <!-- Inner chevron/house -->
+                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.1"/>
+                <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <!-- Center cross/plus -->
+                <path d="M20 17v10M15 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-title">Smart Step Inc.</span>
+                <span class="logo-tagline">Empowering Communities, One Step at a Time</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#partnership-models">Partner</a></li>
+            <li><a href="smartstep-tax-benefits.html">Tax Benefits</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="smartstep-login.html" class="btn btn-secondary">Login</a>
+            <a href="#cta" class="btn btn-primary">Get Started</a>
+        </div>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    Empowering Communities
+                </div>
+                <h1>Stabilizing Communities, <span class="highlight">One Property</span> at a Time</h1>
+                <p class="hero-description">Smart Step Inc. transforms properties into lasting affordable housing through innovative partnerships and meaningful donations. Access tax benefits while creating real community impact.</p>
+                <div class="hero-ctas">
+                    <a href="#partnership-models" class="btn btn-accent">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Become a Partner
+                    </a>
+                    <a href="#donate" class="btn btn-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        Donate Property
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="number">527+</div>
+                        <div class="label">Properties Stabilized</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">2,847</div>
+                        <div class="label">Families Housed</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">89%</div>
+                        <div class="label">Eviction Prevention</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <h3>Choose Your Path</h3>
+                        <span class="hero-card-badge">Start Today</span>
+                    </div>
+                    <div class="pathway-options">
+                        <a href="#partnership-models" class="pathway-option">
+                            <div class="pathway-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div>
+                                <h4>Partnership</h4>
+                                <p>Keep ownership, access incentives</p>
+                            </div>
+                            <div class="arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </div>
+                        </a>
+                        <a href="#donate" class="pathway-option">
+                            <div class="pathway-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Donation</h4>
+                                <p>Maximum tax benefit, lasting legacy</p>
+                            </div>
+                            <div class="arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="floating-stat top-right">
+                    <div class="value">$47M+</div>
+                    <div class="label">Tax Benefits Secured</div>
+                </div>
+                <div class="floating-stat bottom-left">
+                    <div class="value">87%</div>
+                    <div class="label">LIHTC Approval Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="section-header">
+            <p class="section-label">How It Works</p>
+            <h2 class="section-title">Two Paths to Community Impact</h2>
+            <p class="section-subtitle">Whether you want to maintain ownership or create a lasting legacy, we have a solution designed for you.</p>
+        </div>
+        <div class="pathways-container">
+            <div class="pathway-card partner">
+                <div class="pathway-header">
+                    <div class="pathway-header-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Property Partnership</h3>
+                </div>
+                <p>Keep ownership while accessing powerful tax incentives. We handle management, compliance, and financing—you benefit from stable returns and community impact.</p>
+                <ul class="pathway-steps">
+                    <li class="pathway-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Submit Property Details</h4>
+                            <p>Quick 5-minute intake process</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>Receive Tax Assessment</h4>
+                            <p>Free analysis within 5 business days</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Choose Partnership Model</h4>
+                            <p>Management, acquisition, or stabilization</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Access Benefits</h4>
+                            <p>Start receiving tax credits and stable income</p>
+                        </div>
+                    </li>
+                </ul>
+                <a href="property-donations.html" class="btn btn-primary">Explore Partnership</a>
+            </div>
+            <div class="pathway-card donate" id="donate">
+                <div class="pathway-header">
+                    <div class="pathway-header-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>Property Donation</h3>
+                </div>
+                <p>Transform your property into a lasting legacy of community impact. Receive full fair market value tax deduction with zero capital gains—we cover all costs.</p>
+                <ul class="pathway-steps">
+                    <li class="pathway-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Contact Our Team</h4>
+                            <p>Discuss your property and goals</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>Property Evaluation</h4>
+                            <p>Free independent appraisal</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Complete Transfer</h4>
+                            <p>We handle all legal and closing costs</p>
+                        </div>
+                    </li>
+                    <li class="pathway-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Receive Tax Benefit</h4>
+                            <p>Full FMV deduction, zero capital gains</p>
+                        </div>
+                    </li>
+                </ul>
+                <a href="#cta" class="btn btn-accent">Start Donation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="section impact-section" id="impact">
+        <div class="section-header">
+            <p class="section-label">Our Impact</p>
+            <h2 class="section-title">Measurable Results, Real Communities</h2>
+            <p class="section-subtitle">Every number represents families housed, communities stabilized, and futures secured.</p>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-stat">
+                <div class="number">527</div>
+                <div class="label">Properties Stabilized</div>
+            </div>
+            <div class="impact-stat">
+                <div class="number">2,847</div>
+                <div class="label">Families Housed</div>
+            </div>
+            <div class="impact-stat">
+                <div class="number">89%</div>
+                <div class="label">Eviction Prevention Rate</div>
+            </div>
+            <div class="impact-stat">
+                <div class="number">$47M</div>
+                <div class="label">Tax Benefits Secured</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Models -->
+    <section class="section models-section" id="partnership-models">
+        <div class="section-header">
+            <p class="section-label">Partnership Models</p>
+            <h2 class="section-title">Flexible Solutions for Property Owners</h2>
+            <p class="section-subtitle">Choose the partnership structure that best fits your goals and timeline.</p>
+        </div>
+        <div class="models-grid">
+            <div class="model-card">
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                </div>
+                <h3>Management Partnership</h3>
+                <p>Retain ownership while we handle day-to-day operations, compliance, and tenant relations through EvictIQ integration.</p>
+                <ul class="model-features">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Keep 100% ownership</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Professional management</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>EvictIQ technology</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tax credit access</li>
+                </ul>
+            </div>
+            <div class="model-card">
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <h3>Acquisition Partnership</h3>
+                <p>Sell your property at fair market value with favorable terms, including potential seller financing and continued involvement.</p>
+                <ul class="model-features">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Fair market value</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Flexible terms</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Quick closing</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Legacy preservation</li>
+                </ul>
+            </div>
+            <div class="model-card">
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Community Stabilization</h3>
+                <p>Joint venture model combining your local expertise with our resources to preserve existing affordable housing.</p>
+                <ul class="model-features">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Shared investment</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Local involvement</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Combined expertise</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Long-term partnership</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="section-header">
+            <p class="section-label">Success Stories</p>
+            <h2 class="section-title">What Our Partners Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>Smart Step helped us access over $1.2 million in tax credits we didn't know existed. The process was seamless, and our property is now generating stable returns while serving families who need affordable housing.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RC</div>
+                        <div class="author-info">
+                            <h4>Robert Chen</h4>
+                            <p>Property Owner, Partner since 2019</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>I was ready to sell to an out-of-state investor. Smart Step showed me a better way—I kept ownership, my tenants stayed housed, and my taxes dropped 80%. The EvictIQ system is incredible.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MT</div>
+                        <div class="author-info">
+                            <h4>Marcus Thompson</h4>
+                            <p>College Park Apartments, Atlanta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EvictIQ Section -->
+    <section class="section evictiq-section" id="about">
+        <div class="evictiq-content">
+            <div class="evictiq-text">
+                <h2>Powered by EvictIQ Technology</h2>
+                <p>Our strategic integration with EvictIQ delivers unmatched results in tenant retention, compliance automation, and property performance.</p>
+                <ul class="evictiq-features">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <div>
+                            <h4>Eviction Prevention</h4>
+                            <p>Early warning system identifies at-risk tenancies before problems escalate</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        <div>
+                            <h4>Real-Time Dashboard</h4>
+                            <p>Live visibility into occupancy, collections, and community impact metrics</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <div>
+                            <h4>Automated Compliance</h4>
+                            <p>LIHTC certification tracking with audit-ready documentation</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="evictiq-stats">
+                <div class="evictiq-stat">
+                    <div class="number">89%</div>
+                    <div class="label">Eviction Prevention</div>
+                </div>
+                <div class="evictiq-stat">
+                    <div class="number">67%</div>
+                    <div class="label">Turnover Reduction</div>
+                </div>
+                <div class="evictiq-stat">
+                    <div class="number">98%</div>
+                    <div class="label">Rent Collection</div>
+                </div>
+                <div class="evictiq-stat">
+                    <div class="number">100%</div>
+                    <div class="label">Compliance Audits Passed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="cta-card">
+            <h2>Ready to Make an Impact?</h2>
+            <p>Join hundreds of property owners who have transformed their investments into community assets while maximizing their returns.</p>
+            <div class="cta-buttons">
+                <a href="property-donations.html" class="btn btn-accent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Schedule Free Assessment
+                </a>
+                <a href="tel:6783005766" class="btn btn-light">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (678) 300-5766
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 40 44" width="44" height="48">
+                        <path d="M20 2L2 10v14c0 10 18 18 18 18s18-8 18-18V10L20 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="currentColor" opacity="0.15"/>
+                        <path d="M20 12L8 20v8l12 8 12-8v-8L20 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M20 17v10M15 22h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text">
+                        <span class="logo-title">Smart Step Inc.</span>
+                        <span class="logo-tagline">Empowering Communities, One Step at a Time</span>
+                    </div>
+                </a>
+                <p>Transforming properties into lasting affordable housing through innovative partnerships and meaningful donations.</p>
+                <div class="footer-certifications">
+                    <span class="footer-cert">501(c)(3)</span>
+                    <span class="footer-cert">BBB A+</span>
+                    <span class="footer-cert">GuideStar</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#partnership-models">Partnership</a></li>
+                    <li><a href="#donate">Donation</a></li>
+                    <li><a href="smartstep-tax-benefits.html">Tax Benefits</a></li>
+                    <li><a href="property-donations.html">Property Donations</a></li>
+                    <li><a href="housing-partnerships.html">Housing Partnerships</a></li>
+                    <li><a href="ghana-donations.html">Ghana Programs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#impact">Our Impact</a></li>
+                    <li><a href="smartstep-team.html">Team</a></li>
+                    <li><a href="smartstep-careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:6783005766">(678) 300-5766</a></li>
+                    <li><a href="mailto:support@smartstepinc.org">support@smartstepinc.org</a></li>
+                    <li>Atlanta, GA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Smart Step Inc. All rights reserved. Powered by EvictIQ</p>
+            <p><a href="smartstep-privacy.html">Privacy Policy</a> · <a href="smartstep-terms.html">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pathway-card, .model-card, .impact-stat, .testimonial-card').forEach(el
